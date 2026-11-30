@@ -1,7 +1,9 @@
 
 #include <iostream>
 #include <vector>
-#include <string>
+#include <map>
+#include <queue>
+#include <algorithm>
 using namespace std;
 class Farmer
 {
@@ -15,70 +17,57 @@ public:
     }
     void display()
     {
-        cout << "\nID: " << id;
-        cout << "\nName: " << name;
-        cout << "\nCrop: " << crop;
-        cout << "\nLocation: " << location << endl;
+        cout << id << " " << name << " "
+             << crop << " " << location << endl;
     }
 };
-class Disease
+
+// DISEASE
+struct Disease
 {
-public:
     int id;
     string crop, symptom, severity;
-    void add()
-    {
-        cout << "Enter ID, Crop, Symptom, Severity: ";
-        cin >> id >> crop >> symptom >> severity;
-    }
-    void display()
-    {
-        cout << "\nID: " << id;
-        cout << "\nCrop: " << crop;
-        cout << "\nSymptom: " << symptom;
-        cout << "\nSeverity: " << severity << endl;
-    }
 };
-int main()
+
+// OBSERVATION
+struct Observation
 {
-    vector<Farmer> f;
-    vector<Disease> d;
-    int choice;
-    do
-    {
-        cout << "\n1.Add Farmer";
-        cout << "\n2.Display Farmer";
-        cout << "\n3.Add Disease";
-        cout << "\n4.Display Disease";
-        cout << "\n5.Exit";
-        cout << "\nEnter choice: ";
-        cin >> choice;
-        if (choice == 1)
-        {
-            Farmer a;
-            a.add();
-            f.push_back(a);
-        }
-        else if (choice == 2)
-        {
-            for (int i = 0; i < f.size(); i++)
-                f[i].display();
-        }
-        else if (choice == 3)
-        {
-            Disease a;
-            a.add();
-            d.push_back(a);
-        }
-        else if (choice == 4)
-        {
-            for (int i = 0; i < d.size(); i++)
-                d[i].display();
-        }
-        else if (choice == 5)
-            cout << "Thank you!";
-        else
-            cout << "Invalid choice!"; 
-    } while (choice != 5);
-    return 0;
+    int id, farmerId;
+    string date, status;
+};
+
+// ADVISORY
+struct Advisory
+{
+    int id;
+    string advice;
+};
+
+// OFFICER
+struct Officer
+{
+    int id;
+    string name;
+};
+
+vector<Farmer> farmers;
+vector<Disease> diseases;
+vector<Observation> reports;
+vector<Advisory> advice;
+vector<Officer> officers;
+
+// ADD FARMER
+void addFarmer()
+{
+    Farmer f;
+    f.add();
+    farmers.push_back(f);
+    cout << "Farmer added!\n";
+}
+
+// DISPLAY FARMER
+void displayFarmer()
+{
+    for (int i = 0; i < farmers.size(); i++)
+        farmers[i].display();
 }
