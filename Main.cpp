@@ -2,7 +2,6 @@
 #include <vector>
 #include <fstream>
 #include <cstring>
-#include "BaseClass.h"
 #include "Farmer.h"
 #include "DiseaseCatalogue.h"
 #include "ObservationReport.h"
@@ -24,38 +23,31 @@ int main(int argc, char* argv[]) {
             cout << "Farmer: " << f1.getName() << ", " << f1.getAcreage() << "ac\n";
             try { Farmer badF(3, "Ravi", "Salem", "Cotton", -1.0, "9876543212"); }
             catch (const exception& e) { cout << "Caught: " << e.what() << "\n"; }
-            f2.setLocation("Trichy");
-            f2.setAcreage(4.0);
+            f2.setLocation("Trichy"); f2.setAcreage(4.0);
             cout << "Updated F2: " << f2.getLocation() << ", " << f2.getAcreage() << "ac\n";
             d1.setSeverity("Critical");
             cout << "Disease severity: " << d1.getSeverity() << "\n";
-            try { d1.setSeverity("Extreme"); }
-            catch (const exception& e) { cout << "Caught: " << e.what() << "\n"; }
+            try { d1.setSeverity("Extreme"); } catch (const exception& e) { cout << "Caught: " << e.what() << "\n"; }
             try { ObservationReport badR(2, 1, 1, "2026-12-02", "Booting", 10.0, f1.getAcreage(), "Spots"); }
             catch (const exception& e) { cout << "Caught: " << e.what() << "\n"; }
             r1.updateStatus("AdvisoryIssued");
             cout << "Report status: " << r1.getStatus() << "\n";
             r1.updateStatus("Closed");
-            try { r1.updateStatus("Reported"); }
-            catch (const exception& e) { cout << "Caught: " << e.what() << "\n"; }
+            try { r1.updateStatus("Reported"); } catch (const exception& e) { cout << "Caught: " << e.what() << "\n"; }
             cout << "Est (2ac): " << a1.calcEstimate(2.0) << "\n";
             cout << "Est w/ subsidy: " << a1.calcEstimate(2.0, 20.0) << "\n";
-            try { a1.calcEstimate(2.0, 150.0); }
-            catch (const exception& e) { cout << "Caught: " << e.what() << "\n"; }
+            try { a1.calcEstimate(2.0, 150.0); } catch (const exception& e) { cout << "Caught: " << e.what() << "\n"; }
             o1.recordPayment(800.0);
             cout << "Paid: " << o1.getPaidAmt() << ", Due: " << o1.getDue() << "\n";
-            try { o1.recordPayment(5000.0); }
-            catch (const exception& e) { cout << "Caught: " << e.what() << "\n"; }
+            try { o1.recordPayment(5000.0); } catch (const exception& e) { cout << "Caught: " << e.what() << "\n"; }
             o1.recordFollowUp("Sprayed & checked", "FollowUpDone");
             cout << "Outcome: " << o1.getOutcome() << ", Status: " << o1.getStatus() << "\n";
-            try { o1.cancel(); }
-            catch (const exception& e) { cout << "Caught: " << e.what() << "\n"; }
+            try { o1.cancel(); } catch (const exception& e) { cout << "Caught: " << e.what() << "\n"; }
+            Farmer loadedF, binF;
             { ofstream out("test_farmer.txt"); f1.saveText(out); }
-            Farmer loadedF;
             { ifstream in("test_farmer.txt"); loadedF.loadText(in); }
             cout << "Loaded text Farmer: " << loadedF.getName() << "\n";
             { ofstream bout("test_farmer.bin", ios::binary); f1.saveBin(bout); }
-            Farmer binF;
             { ifstream bin("test_farmer.bin", ios::binary); binF.loadBin(bin); }
             cout << "Loaded bin Farmer: " << binF.getName() << "\n";
         }

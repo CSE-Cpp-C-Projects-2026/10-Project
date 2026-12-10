@@ -1,15 +1,14 @@
 #pragma once
 #include "BaseClass.h"
 class ObservationReport : public BaseClass {
-private:
     int farmerId, diseaseId;
     string date, stage, symptoms, notes;
     double affectedArea;
 public:
-    ObservationReport();
+    ObservationReport() : BaseClass(), farmerId(0), diseaseId(0), notes("None"), affectedArea(0) {}
     ObservationReport(int id, int fId, int dId, const string& dt, const string& stg, double area, double maxAc, const string& sym, const string& n = "None", const string& st = "Reported");
-    ObservationReport(const ObservationReport& o);
-    ~ObservationReport() override;
+    ObservationReport(const ObservationReport& o) : BaseClass(o), farmerId(o.farmerId), diseaseId(o.diseaseId), date(o.date), stage(o.stage), symptoms(o.symptoms), notes(o.notes), affectedArea(o.affectedArea) {}
+    ~ObservationReport() override {}
     int getFarmerId() const { return farmerId; }
     int getDiseaseId() const { return diseaseId; }
     string getDate() const { return date; }

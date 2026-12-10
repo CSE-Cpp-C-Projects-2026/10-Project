@@ -6,7 +6,6 @@ BaseClass::BaseClass(int id, const string& name, const string& status) : id(id),
     totalCount++;
 }
 BaseClass::BaseClass(const BaseClass& o) : id(o.id), name(o.name), status(o.status) { totalCount++; }
-BaseClass::~BaseClass() {}
 void BaseClass::setName(const string& n) {
     if (n.empty()) throw invalid_argument("Name cannot be blank.");
     name = n;

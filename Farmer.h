@@ -1,11 +1,7 @@
 #pragma once
 #include "BaseClass.h"
-struct FarmerMeta {
-    char soil[20];
-    int irrCode;
-};
+struct FarmerMeta { char soil[20]; int irrCode; };
 class Farmer : public BaseClass {
-private:
     string location, crop, contact;
     double acreage;
     FarmerMeta meta;
@@ -13,7 +9,7 @@ public:
     Farmer();
     Farmer(int id, const string& name, const string& loc, const string& crop, double ac, const string& cnt, const string& st = "Active");
     Farmer(const Farmer& o);
-    ~Farmer() override;
+    ~Farmer() override {}
     string getLocation() const { return location; }
     string getCrop() const { return crop; }
     string getContact() const { return contact; }

@@ -1,15 +1,14 @@
 #pragma once
 #include "BaseClass.h"
 class AdvisoryCatalogue : public BaseClass {
-private:
     int diseaseId;
     string guidance, referral;
     double costPerAcre;
 public:
-    AdvisoryCatalogue();
+    AdvisoryCatalogue() : BaseClass(), diseaseId(0), costPerAcre(0.0) {}
     AdvisoryCatalogue(int id, const string& title, int dId, const string& guide, const string& ref, double cost, const string& st = "Active");
-    AdvisoryCatalogue(const AdvisoryCatalogue& o);
-    ~AdvisoryCatalogue() override;
+    AdvisoryCatalogue(const AdvisoryCatalogue& o) : BaseClass(o), diseaseId(o.diseaseId), guidance(o.guidance), referral(o.referral), costPerAcre(o.costPerAcre) {}
+    ~AdvisoryCatalogue() override {}
     int getDiseaseId() const { return diseaseId; }
     string getGuidance() const { return guidance; }
     string getReferral() const { return referral; }
