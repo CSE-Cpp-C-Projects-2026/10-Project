@@ -16,15 +16,14 @@ void ObservationReport::updateStatus(const string& newSt) {
     status = newSt;
 }
 void ObservationReport::display() const {
-    cout << "[Report " << id << "] F:" << farmerId << " D:" << diseaseId << " | " << date << " | " << stage
-         << " | " << affectedArea << "ac | " << symptoms << " | Note:" << notes << " | " << status << endl;
+    cout << "[Report " << id << "] F:" << farmerId << " D:" << diseaseId << " | " << date << " | " << stage << " | " << affectedArea << "ac | " << symptoms << " | Note:" << notes << " | " << status << endl;
 }
 void ObservationReport::saveText(ofstream& out) const {
     out << id << "|" << farmerId << "|" << diseaseId << "|" << date << "|" << stage << "|" << affectedArea << "|" << symptoms << "|" << notes << "|" << status << "\n";
 }
 void ObservationReport::loadText(ifstream& in) {
     string line, tok;
-    getline(in, line);
+    if (!getline(in, line) || line.empty()) return;
     stringstream ss(line);
     getline(ss, tok, '|'); id = stoi(tok); name = "Rep_" + tok;
     getline(ss, tok, '|'); farmerId = stoi(tok);

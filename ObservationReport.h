@@ -1,20 +1,13 @@
-#ifndef OBSERVATIONREPORT_H
-#define OBSERVATIONREPORT_H
+#pragma once
 #include "BaseClass.h"
 class ObservationReport : public BaseClass {
 private:
-    int farmerId;
-    int diseaseId;
-    string date;
-    string stage;
-    string symptoms;
-    string notes;
+    int farmerId, diseaseId;
+    string date, stage, symptoms, notes;
     double affectedArea;
 public:
     ObservationReport();
-    ObservationReport(int id, int fId, int dId, const string& dt, const string& stg,
-                      double area, double maxAc, const string& sym,
-                      const string& n = "None", const string& st = "Reported");
+    ObservationReport(int id, int fId, int dId, const string& dt, const string& stg, double area, double maxAc, const string& sym, const string& n = "None", const string& st = "Reported");
     ObservationReport(const ObservationReport& o);
     ~ObservationReport() override;
     int getFarmerId() const { return farmerId; }
@@ -32,4 +25,3 @@ public:
     void saveBin(ofstream& out) const;
     void loadBin(ifstream& in);
 };
-#endif

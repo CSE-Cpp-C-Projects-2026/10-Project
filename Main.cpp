@@ -50,25 +50,13 @@ int main(int argc, char* argv[]) {
             cout << "Outcome: " << o1.getOutcome() << ", Status: " << o1.getStatus() << "\n";
             try { o1.cancel(); }
             catch (const exception& e) { cout << "Caught: " << e.what() << "\n"; }
-            {
-                ofstream out("test_farmer.txt");
-                f1.saveText(out);
-            }
+            { ofstream out("test_farmer.txt"); f1.saveText(out); }
             Farmer loadedF;
-            {
-                ifstream in("test_farmer.txt");
-                loadedF.loadText(in);
-            }
+            { ifstream in("test_farmer.txt"); loadedF.loadText(in); }
             cout << "Loaded text Farmer: " << loadedF.getName() << "\n";
-            {
-                ofstream bout("test_farmer.bin", ios::binary);
-                f1.saveBin(bout);
-            }
+            { ofstream bout("test_farmer.bin", ios::binary); f1.saveBin(bout); }
             Farmer binF;
-            {
-                ifstream bin("test_farmer.bin", ios::binary);
-                binF.loadBin(bin);
-            }
+            { ifstream bin("test_farmer.bin", ios::binary); binF.loadBin(bin); }
             cout << "Loaded bin Farmer: " << binF.getName() << "\n";
         }
     } catch (const exception& e) {

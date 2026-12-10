@@ -12,8 +12,7 @@ Farmer::Farmer(int id, const string& name, const string& loc, const string& crop
     strcpy(meta.soil, "Alluvial");
     meta.irrCode = 2;
 }
-Farmer::Farmer(const Farmer& o)
-    : BaseClass(o), location(o.location), crop(o.crop), contact(o.contact), acreage(o.acreage), meta(o.meta) {}
+Farmer::Farmer(const Farmer& o) : BaseClass(o), location(o.location), crop(o.crop), contact(o.contact), acreage(o.acreage), meta(o.meta) {}
 Farmer::~Farmer() {}
 void Farmer::setLocation(const string& l) {
     if (l.empty()) throw invalid_argument("Location cannot be blank.");
@@ -31,7 +30,7 @@ void Farmer::saveText(ofstream& out) const {
 }
 void Farmer::loadText(ifstream& in) {
     string line, tok;
-    getline(in, line);
+    if (!getline(in, line) || line.empty()) return;
     stringstream ss(line);
     getline(ss, tok, '|'); id = stoi(tok);
     getline(ss, name, '|');
@@ -59,9 +58,5 @@ void Farmer::loadBin(ifstream& in) {
     contact = readStrBin(in);
     status = readStrBin(in);
 }
-ostream& operator<<(ostream& os, const Farmer& f) {
-    return os << "Farmer#" << f.id << "(" << f.name << "," << f.acreage << "ac)";
-}
-void auditFarmer(const Farmer& f) {
-    cout << "[Audit] Farmer " << f.id << " Soil:" << f.meta.soil << " Irr:" << f.meta.irrCode << endl;
-}
+ostream& operator<<(ostream& os, const Farmer& f) { return os << "Farmer#" << f.id << "(" << f.name << "," << f.acreage << "ac)"; }
+void auditFarmer(const Farmer& f) { cout << "[Audit] Farmer " << f.id << " Soil:" << f.meta.soil << " Irr:" << f.meta.irrCode << endl; }

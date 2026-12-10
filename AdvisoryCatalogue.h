@@ -1,16 +1,13 @@
-#ifndef ADVISORYCATALOGUE_H
-#define ADVISORYCATALOGUE_H
+#pragma once
 #include "BaseClass.h"
 class AdvisoryCatalogue : public BaseClass {
 private:
     int diseaseId;
-    string guidance;
-    string referral;
+    string guidance, referral;
     double costPerAcre;
 public:
     AdvisoryCatalogue();
-    AdvisoryCatalogue(int id, const string& title, int dId, const string& guide,
-                      const string& ref, double cost, const string& st = "Active");
+    AdvisoryCatalogue(int id, const string& title, int dId, const string& guide, const string& ref, double cost, const string& st = "Active");
     AdvisoryCatalogue(const AdvisoryCatalogue& o);
     ~AdvisoryCatalogue() override;
     int getDiseaseId() const { return diseaseId; }
@@ -26,4 +23,3 @@ public:
     void saveBin(ofstream& out) const;
     void loadBin(ifstream& in);
 };
-#endif

@@ -1,20 +1,13 @@
 #include "OfficerAssignment.h"
 #include <sstream>
-OfficerAssignment::OfficerAssignment()
-    : BaseClass(), reportId(0), advisoryId(0), visitDate(""), outcome("Pending"), totalFee(0.0), paidAmt(0.0) {}
-OfficerAssignment::OfficerAssignment(int id, const string& officer, int rId, int aId,
-                                   const string& date, double fee, const string& st)
+OfficerAssignment::OfficerAssignment() : BaseClass(), reportId(0), advisoryId(0), visitDate(""), outcome("Pending"), totalFee(0.0), paidAmt(0.0) {}
+OfficerAssignment::OfficerAssignment(int id, const string& officer, int rId, int aId, const string& date, double fee, const string& st)
     : BaseClass(id, officer, st), reportId(rId), advisoryId(aId), visitDate(date), outcome("Pending"), totalFee(fee), paidAmt(0.0) {
-    if (officer.empty() || rId <= 0 || aId <= 0 || date.empty()) {
-        throw invalid_argument("Officer, report ID, advisory ID, and visit date are required.");
-    }
-    if (fee < 0.0) {
-        throw out_of_range("Fee cannot be negative.");
-    }
+    if (officer.empty() || rId <= 0 || aId <= 0 || date.empty()) throw invalid_argument("Officer, report ID, advisory ID, and visit date are required.");
+    if (fee < 0.0) throw out_of_range("Fee cannot be negative.");
 }
 OfficerAssignment::OfficerAssignment(const OfficerAssignment& o)
-    : BaseClass(o), reportId(o.reportId), advisoryId(o.advisoryId), visitDate(o.visitDate),
-      outcome(o.outcome), totalFee(o.totalFee), paidAmt(o.paidAmt) {}
+    : BaseClass(o), reportId(o.reportId), advisoryId(o.advisoryId), visitDate(o.visitDate), outcome(o.outcome), totalFee(o.totalFee), paidAmt(o.paidAmt) {}
 OfficerAssignment::~OfficerAssignment() {}
 void OfficerAssignment::recordFollowUp(const string& out, const string& newSt) {
     if (status == "Cancelled") throw logic_error("Cannot update a Cancelled assignment.");
@@ -34,14 +27,11 @@ void OfficerAssignment::cancel() {
     outcome = "Cancelled";
 }
 void OfficerAssignment::display() const {
-    cout << "[Assignment " << id << "] Officer:" << name << " | R:" << reportId
-         << " A:" << advisoryId << " | Date:" << visitDate << " | Fee:" << totalFee
-         << " Paid:" << paidAmt << " Due:" << getDue() << " | Out:" << outcome
-         << " | " << status << endl;
+    cout << "[Assignment " << id << "] Officer:" << name << " | R:" << reportId << " A:" << advisoryId << " | Date:" << visitDate
+         << " | Fee:" << totalFee << " Paid:" << paidAmt << " Due:" << getDue() << " | Out:" << outcome << " | " << status << endl;
 }
 void OfficerAssignment::saveText(ofstream& out) const {
-    out << id << "|" << name << "|" << reportId << "|" << advisoryId << "|"
-        << visitDate << "|" << outcome << "|" << totalFee << "|" << paidAmt << "|" << status << "\n";
+    out << id << "|" << name << "|" << reportId << "|" << advisoryId << "|" << visitDate << "|" << outcome << "|" << totalFee << "|" << paidAmt << "|" << status << "\n";
 }
 void OfficerAssignment::loadText(ifstream& in) {
     string line, tok;

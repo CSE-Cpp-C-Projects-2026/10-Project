@@ -1,5 +1,4 @@
-#ifndef BASECLASS_H
-#define BASECLASS_H
+#pragma once
 #include <iostream>
 #include <fstream>
 #include <string>
@@ -8,8 +7,7 @@ using namespace std;
 class BaseClass {
 protected:
     int id;
-    string name;
-    string status;
+    string name, status;
     static int totalCount;
 public:
     BaseClass();
@@ -42,9 +40,6 @@ class Repo {
     T items[100];
     int count = 0;
 public:
-    void add(const T& val) {
-        if (count < 100) items[count++] = val;
-    }
+    void add(const T& val) { if (count < 100) items[count++] = val; }
     int size() const { return count; }
 };
-#endif

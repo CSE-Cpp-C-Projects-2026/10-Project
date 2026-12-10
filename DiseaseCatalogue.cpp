@@ -6,8 +6,7 @@ DiseaseCatalogue::DiseaseCatalogue(int id, const string& name, const string& cro
     if (crop.empty() || sym.empty()) throw invalid_argument("Crop and symptoms mandatory.");
     if (sev != "Low" && sev != "Medium" && sev != "High" && sev != "Critical") throw invalid_argument("Invalid severity.");
 }
-DiseaseCatalogue::DiseaseCatalogue(const DiseaseCatalogue& o)
-    : BaseClass(o), crop(o.crop), symptoms(o.symptoms), severity(o.severity) {}
+DiseaseCatalogue::DiseaseCatalogue(const DiseaseCatalogue& o) : BaseClass(o), crop(o.crop), symptoms(o.symptoms), severity(o.severity) {}
 DiseaseCatalogue::~DiseaseCatalogue() {}
 void DiseaseCatalogue::setSeverity(const string& s) {
     if (s != "Low" && s != "Medium" && s != "High" && s != "Critical") throw invalid_argument("Invalid severity.");
@@ -21,7 +20,7 @@ void DiseaseCatalogue::saveText(ofstream& out) const {
 }
 void DiseaseCatalogue::loadText(ifstream& in) {
     string line, tok;
-    getline(in, line);
+    if (!getline(in, line) || line.empty()) return;
     stringstream ss(line);
     getline(ss, tok, '|'); id = stoi(tok);
     getline(ss, name, '|');

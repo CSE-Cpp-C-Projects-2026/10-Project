@@ -1,18 +1,13 @@
-#ifndef OFFICERASSIGNMENT_H
-#define OFFICERASSIGNMENT_H
+#pragma once
 #include "BaseClass.h"
 class OfficerAssignment : public BaseClass {
 private:
-    int reportId;
-    int advisoryId;
-    string visitDate;
-    string outcome;
-    double totalFee;
-    double paidAmt;
+    int reportId, advisoryId;
+    string visitDate, outcome;
+    double totalFee, paidAmt;
 public:
     OfficerAssignment();
-    OfficerAssignment(int id, const string& officer, int rId, int aId,
-                      const string& date, double fee, const string& st = "Assigned");
+    OfficerAssignment(int id, const string& officer, int rId, int aId, const string& date, double fee, const string& st = "Assigned");
     OfficerAssignment(const OfficerAssignment& o);
     ~OfficerAssignment() override;
     int getReportId() const { return reportId; }
@@ -32,4 +27,3 @@ public:
     void saveBin(ofstream& out) const;
     void loadBin(ifstream& in);
 };
-#endif

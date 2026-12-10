@@ -1,15 +1,11 @@
-#ifndef DISEASECATALOGUE_H
-#define DISEASECATALOGUE_H
+#pragma once
 #include "BaseClass.h"
 class DiseaseCatalogue : public BaseClass {
 private:
-    string crop;
-    string symptoms;
-    string severity;
+    string crop, symptoms, severity;
 public:
     DiseaseCatalogue();
-    DiseaseCatalogue(int id, const string& name, const string& crop,
-                     const string& sym, const string& sev, const string& st = "Active");
+    DiseaseCatalogue(int id, const string& name, const string& crop, const string& sym, const string& sev, const string& st = "Active");
     DiseaseCatalogue(const DiseaseCatalogue& o);
     ~DiseaseCatalogue() override;
     string getCrop() const { return crop; }
@@ -23,4 +19,3 @@ public:
     void saveBin(ofstream& out) const;
     void loadBin(ifstream& in);
 };
-#endif

@@ -1,5 +1,4 @@
-#ifndef FARMER_H
-#define FARMER_H
+#pragma once
 #include "BaseClass.h"
 struct FarmerMeta {
     char soil[20];
@@ -7,15 +6,12 @@ struct FarmerMeta {
 };
 class Farmer : public BaseClass {
 private:
-    string location;
-    string crop;
-    string contact;
+    string location, crop, contact;
     double acreage;
     FarmerMeta meta;
 public:
     Farmer();
-    Farmer(int id, const string& name, const string& loc, const string& crop,
-           double ac, const string& cnt, const string& st = "Active");
+    Farmer(int id, const string& name, const string& loc, const string& crop, double ac, const string& cnt, const string& st = "Active");
     Farmer(const Farmer& o);
     ~Farmer() override;
     string getLocation() const { return location; }
@@ -34,4 +30,3 @@ public:
     friend ostream& operator<<(ostream& os, const Farmer& f);
     friend void auditFarmer(const Farmer& f);
 };
-#endif
